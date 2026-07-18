@@ -22,8 +22,20 @@ WanderAI is a smart travel planning application that leverages AI to help users 
 - **Utilities**: Firebase for backend services
 - **Deployment**: Vercel
 
-<!-- <img src="images/wanderAiupdated.png">
-<img src="images/2.png">
-<img src="images/3.png">
-<img src="images/4.png">
-<img src="images/5.png"> -->
+## Screenshots
+
+### Landing
+
+![Landing page](images/landing.png)
+
+### Create Trip
+
+![Create trip form](images/create-trip.png)
+
+### My Adventures
+
+![My Adventures trip list](images/my-adventures.png)
+
+### Trip Details
+
+![Trip details view](images/trip-details.png)

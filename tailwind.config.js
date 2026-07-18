@@ -7,12 +7,26 @@ export default {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			serif: ['"Playfair Display"', 'serif'],
+  			sans: ['"Manrope"', 'sans-serif'],
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			'wa-bg': '#f7f0e6',
+  			'wa-surface': '#ece2d2',
+  			'wa-hairline': '#ddd0bc',
+  			'wa-ink': '#312720',
+  			'wa-muted': '#7c6a58',
+  			'wa-muted-2': '#96876f',
+  			'wa-accent': '#c15a2e',
+  			'wa-accent-hover': '#d16f42',
+  			'wa-accent-2': '#4e7d68',
+  			'wa-accent-2-hover': '#5f9179',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

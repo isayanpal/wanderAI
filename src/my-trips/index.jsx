@@ -1,6 +1,6 @@
 import { db } from "@/service/firebaseConfig";
 import { collection, getDocs, query, where } from "firebase/firestore";
-import { ChevronLeft, ChevronRight, MapPin, Plus } from "lucide-react";
+import { MapPin, Plus } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -76,41 +76,31 @@ export default function MyTrips() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white p-6 md:p-12 relative overflow-hidden">
-      {/* Background Decorative Elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-[-10%] right-[-5%] w-96 h-96 bg-purple-600/20 rounded-full blur-[100px]" />
-        <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[120px]" />
-      </div>
-
+    <div className="min-h-screen bg-wa-bg text-wa-ink p-6 md:px-14 md:py-14 font-sans">
       <motion.div
-        className="max-w-7xl mx-auto relative z-10"
+        className="max-w-[1360px] mx-auto"
         initial="hidden"
         animate="visible"
         variants={containerVariants}
       >
         {/* Header Section */}
         <motion.div
-          className="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-white/10 pb-6"
+          className="flex flex-col md:flex-row justify-between items-baseline mb-12 border-b border-wa-hairline pb-6"
           variants={itemVariants}
         >
           <div>
-            <h2 className="font-bold text-4xl md:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 mb-2">
+            <h2 className="font-serif text-4xl md:text-5xl font-semibold mb-2">
               My Adventures
             </h2>
-            <p className="text-gray-400 text-lg">
-              Manage and revisit your AI-curated journeys
+            <p className="text-wa-muted text-[15px]">
+              Manage and revisit your AI-curated journeys.
             </p>
           </div>
 
-          <div className="mt-4 md:mt-0">
-            {userTrips.length > 0 && (
-              <span className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 font-medium">
-                {userTrips.length} {userTrips.length === 1 ? "Trip" : "Trips"}{" "}
-                Found
-              </span>
-            )}
-          </div>
+          <span className="text-xs tracking-[0.08em] uppercase text-wa-muted mt-4 md:mt-0">
+            {userTrips.length} {userTrips.length === 1 ? "trip" : "trips"}{" "}
+            found
+          </span>
         </motion.div>
 
         {loading ? (
@@ -119,20 +109,22 @@ export default function MyTrips() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
-            <div className="w-12 h-12 border-4 border-purple-500/30 border-t-purple-500 rounded-full animate-spin" />
-            <p className="text-gray-400 animate-pulse">Loading your trips...</p>
+            <div className="w-12 h-12 border-2 border-wa-hairline border-t-wa-accent rounded-full animate-spin" />
+            <p className="text-wa-muted animate-pulse">
+              Loading your trips...
+            </p>
           </motion.div>
         ) : userTrips.length > 0 ? (
           <>
-            <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 gap-x-9">
               <AnimatePresence mode="wait">
                 {currentTrips.map((trip, index) => (
                   <motion.div
                     key={trip.id}
                     layout
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 18 }}
                     transition={{ duration: 0.3, delay: index * 0.05 }}
                   >
                     <UserTripCard trip={trip} />
@@ -144,65 +136,52 @@ export default function MyTrips() {
             {/* Pagination Controls */}
             {totalPages > 1 && (
               <motion.div
-                className="flex justify-center items-center mt-16 gap-2"
+                className="flex justify-center items-center mt-[72px] gap-7"
                 variants={itemVariants}
               >
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
-                  className="p-3 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-95"
-                  aria-label="Previous Page"
+                  className="text-[13px] text-wa-muted hover:text-wa-ink disabled:opacity-40 disabled:hover:text-wa-muted transition-colors"
                 >
-                  <ChevronLeft className="w-5 h-5" />
+                  &larr; Prev
                 </button>
 
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-                  (number) => (
-                    // Show limited page numbers if too many pages (simple implementation for now: show all if < 5, otherwise truncate logic could be added but let's stick to simple first)
-                    <button
-                      key={number}
-                      onClick={() => handlePageChange(number)}
-                      className={`min-w-[40px] h-10 px-3 rounded-full text-sm font-medium transition-all ${
-                        currentPage === number
-                          ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-500/25"
-                          : "bg-white/5 border border-white/10 text-gray-400 hover:bg-white/10 hover:text-white"
-                      }`}
-                    >
-                      {number}
-                    </button>
-                  )
-                )}
+                <span className="font-serif italic text-base">
+                  {String(currentPage).padStart(2, "0")}{" "}
+                  <span className="text-wa-hairline">
+                    - {String(totalPages).padStart(2, "0")}
+                  </span>
+                </span>
 
                 <button
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={currentPage === totalPages}
-                  className="p-3 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-95"
-                  aria-label="Next Page"
+                  className="text-[13px] text-wa-accent font-semibold disabled:opacity-40 disabled:text-wa-muted transition-colors"
                 >
-                  <ChevronRight className="w-5 h-5" />
+                  Next &rarr;
                 </button>
               </motion.div>
             )}
           </>
         ) : (
           <motion.div
-            className="flex flex-col items-center justify-center py-20 px-4 text-center border border-dashed border-white/10 rounded-3xl bg-white/5"
+            className="flex flex-col items-center justify-center py-20 px-4 text-center border border-dashed border-wa-hairline rounded"
             variants={itemVariants}
           >
-            <div className="bg-purple-500/20 p-6 rounded-full mb-6 relative group">
-              <div className="absolute inset-0 bg-purple-500/20 rounded-full blur-xl group-hover:blur-2xl transition-all duration-500" />
-              <MapPin className="w-12 h-12 text-purple-400 relative z-10" />
+            <div className="mb-6">
+              <MapPin className="w-10 h-10 text-wa-accent" />
             </div>
-            <h3 className="text-2xl font-bold text-white mb-2">
+            <h3 className="font-serif text-2xl font-semibold mb-2">
               No trips found
             </h3>
-            <p className="text-gray-400 max-w-md mb-8">
+            <p className="text-wa-muted max-w-md mb-8">
               It looks like you haven't planned any trips yet. Start your
               journey by creating your first adventure!
             </p>
             <button
               onClick={() => navigate("/create-trip")}
-              className="group flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-full text-lg font-semibold hover:from-purple-500 hover:to-indigo-500 transition-all duration-300 transform hover:scale-105 shadow-xl shadow-purple-600/20"
+              className="group flex items-center justify-center gap-2 px-8 py-3.5 bg-wa-accent text-wa-bg rounded-full text-base font-bold hover:bg-wa-accent-hover transition-colors duration-200"
             >
               <Plus className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300" />
               Create New Trip
