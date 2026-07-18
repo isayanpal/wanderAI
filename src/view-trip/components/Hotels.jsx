@@ -15,10 +15,10 @@ export default function Hotels({ trip }) {
       animate="animate"
       variants={fadeInUp}
     >
-      <h2 className="font-bold text-3xl text-white mb-8 tracking-tighter">
-        Hotel Recommendations
+      <h2 className="font-serif italic text-2xl font-semibold mb-7 border-b border-wa-hairline pb-4">
+        Hotel recommendations
       </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {trip?.tripData?.hotel_options?.map((hotel, index) => (
           <motion.div
             key={index}

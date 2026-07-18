@@ -15,10 +15,10 @@ export default function PlacesToVisit({ trip }) {
       animate="animate"
       variants={fadeInUp}
     >
-      <h2 className="font-bold text-3xl text-white mb-8 tracking-tighter">
-        Places to Visit
+      <h2 className="font-serif italic text-2xl font-semibold mb-7 border-b border-wa-hairline pb-4">
+        Places to visit
       </h2>
-      <div className="space-y-8">
+      <div>
         {trip?.tripData?.itinerary &&
           Object.keys(trip.tripData.itinerary)
             .sort()
@@ -30,12 +30,12 @@ export default function PlacesToVisit({ trip }) {
                   key={index}
                   variants={fadeInUp}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 "
+                  className="grid grid-cols-[60px_1fr] md:grid-cols-[90px_1fr] gap-6 py-8 border-b border-wa-hairline"
                 >
-                  <h3 className="text-2xl font-bold mb-6 text-white border-l-4 border-purple-500 pl-4">
-                    {dayKey.toUpperCase()}
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                  <div className="font-serif italic text-3xl md:text-4xl text-wa-hairline">
+                    {String(index + 1).padStart(2, "0")}
+                  </div>
+                  <div>
                     {Array.isArray(dayData.places) &&
                       dayData.places.map((place, placeIndex) => (
                         <PlaceCardItem key={placeIndex} place={place} />

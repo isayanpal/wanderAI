@@ -59,28 +59,24 @@ export default function Header() {
 
   const NavItems = () => (
     <>
-      <Link to="/create-trip">
-        <Button
-          variant="outline"
-          className="w-full md:w-auto rounded-full bg-transparent text-white border-white hover:bg-white hover:text-black transition-colors duration-300"
-        >
-          Create Trip +
-        </Button>
+      <Link
+        to="/create-trip"
+        className="text-sm text-wa-muted hover:text-wa-ink transition-colors duration-200"
+      >
+        Create Trip
       </Link>
-      <Link to="/my-trips">
-        <Button
-          variant="outline"
-          className="w-full md:w-auto rounded-full bg-transparent text-white border-white hover:bg-white hover:text-black transition-colors duration-300"
-        >
-          My Trips
-        </Button>
+      <Link
+        to="/my-trips"
+        className="text-sm text-wa-muted hover:text-wa-ink transition-colors duration-200"
+      >
+        My Trips
       </Link>
     </>
   );
 
   return (
     <motion.header
-      className="text-white p-4 md:p-6 bg-transparent sticky top-0 z-50 backdrop-blur-md"
+      className="font-sans text-wa-ink p-4 md:px-14 md:py-5 bg-wa-bg sticky top-0 z-50 border-b border-wa-hairline"
       initial="initial"
       animate="animate"
       variants={fadeInUp}
@@ -88,14 +84,12 @@ export default function Header() {
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <Link to="/" className="flex items-center space-x-2">
           <motion.div
-            className="font-bold text-2xl md:text-3xl lg:text-4xl"
+            className="font-serif text-xl md:text-2xl font-semibold tracking-tight"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
             Wander
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
-              AI
-            </span>
+            <span className="italic text-wa-accent">AI</span>
           </motion.div>
         </Link>
 
@@ -103,7 +97,7 @@ export default function Header() {
           {user ? (
             <motion.div
               key="user-menu"
-              className="hidden md:flex items-center space-x-4"
+              className="hidden md:flex items-center space-x-7"
               variants={fadeInUp}
             >
               <NavItems />
@@ -112,23 +106,23 @@ export default function Header() {
                   <motion.img
                     src={user.picture}
                     alt="User"
-                    className="h-10 w-10 rounded-full border-2 border-white cursor-pointer"
+                    className="h-9 w-9 rounded-full border border-wa-hairline cursor-pointer"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                   />
                 </PopoverTrigger>
-                <PopoverContent className="bg-gray-800 border-gray-700">
+                <PopoverContent className="bg-wa-surface border-wa-hairline">
                   <div className="flex flex-col items-center gap-4 p-4">
                     <img
                       src={user.picture}
                       alt="User"
                       className="h-16 w-16 rounded-full"
                     />
-                    <p className="text-white font-semibold">{user.name}</p>
+                    <p className="text-wa-ink font-semibold">{user.name}</p>
                     <Button
                       variant="destructive"
                       onClick={handleLogout}
-                      className="w-full"
+                      className="w-full rounded-full"
                     >
                       Logout
                     </Button>
@@ -142,12 +136,12 @@ export default function Header() {
               variants={fadeInUp}
               className="hidden md:block"
             >
-              <Button
+              <button
                 onClick={() => setOpenDialog(true)}
-                className="bg-gradient-to-r from-purple-400 to-pink-600 text-white rounded-full px-6 py-2 font-semibold hover:from-orange-500 hover:to-pink-700 transition-all duration-300"
+                className="px-6 py-2.5 rounded-full border border-wa-hairline text-sm font-semibold text-wa-ink hover:border-wa-accent hover:text-wa-accent-hover transition-colors duration-200"
               >
                 Sign in
-              </Button>
+              </button>
             </motion.div>
           )}
         </AnimatePresence>
@@ -159,19 +153,21 @@ export default function Header() {
               <Button
                 variant="outline"
                 size="icon"
-                className="bg-transparent border-white"
+                className="bg-transparent border-wa-hairline text-wa-ink"
               >
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent className="bg-transparent text-white backdrop-blur-md">
+            <SheetContent className="bg-wa-bg text-wa-ink border-wa-hairline">
               <SheetHeader>
-                <SheetTitle className="text-white">Menu</SheetTitle>
+                <SheetTitle className="text-wa-ink font-serif">
+                  Menu
+                </SheetTitle>
               </SheetHeader>
-              <div className="mt-6 flex flex-col space-y-4">
+              <div className="mt-6 flex flex-col space-y-5">
                 {user ? (
                   <>
-                    <div className="flex items-center space-x-4 mb-4">
+                    <div className="flex items-center space-x-4 mb-2">
                       <img
                         src={user.picture}
                         alt="User"
@@ -183,21 +179,21 @@ export default function Header() {
                     <Button
                       variant="destructive"
                       onClick={handleLogout}
-                      className="w-full"
+                      className="w-full rounded-full"
                     >
                       Logout
                     </Button>
                   </>
                 ) : (
-                  <Button
+                  <button
                     onClick={() => {
                       setIsMenuOpen(false);
                       setOpenDialog(true);
                     }}
-                    className="bg-gradient-to-r from-purple-400 to-pink-600 text-white rounded-full px-6 py-2 font-semibold hover:from-orange-500 hover:to-pink-700 transition-all duration-300"
+                    className="w-full px-6 py-2.5 rounded-full border border-wa-hairline text-sm font-semibold text-wa-ink hover:border-wa-accent hover:text-wa-accent-hover transition-colors duration-200"
                   >
                     Sign in
-                  </Button>
+                  </button>
                 )}
               </div>
             </SheetContent>

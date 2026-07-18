@@ -4,72 +4,64 @@ import { Link } from "react-router-dom";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 w-screen left-[calc(-50vw+50%)]">
-      {/* Background Elements */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-[100px] -z-10" />
-      <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-pink-500/10 rounded-full blur-[80px] -z-10" />
-
-      <div className="container mx-auto px-4 z-10 w-full">
-        <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-8 hover:bg-white/10 transition-colors cursor-default"
-          >
-            <span className="flex h-2 w-2 rounded-full bg-gradient-to-r from-purple-400 to-pink-600"></span>
-            <span className="text-sm font-medium text-gray-200 tracking-wide ">
-              Wander AI
-            </span>
-          </motion.div>
-
-          {/* Headline */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-          >
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]">
-              <span className="block text-white drop-shadow-sm">
-                Travel Smarter with
-              </span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-amber-500 animate-gradient-x">
-                AI-Powered Planning
-              </span>
-            </h1>
-          </motion.div>
-
-          {/* Subheading */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-          >
-            <p className="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl leading-relaxed">
-              Experience the future of travel. WanderAI curates personalized
-              itineraries tailored to your unique tastes, ensuring every journey
-              is unforgettable.
-            </p>
-          </motion.div>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-            className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
-          >
-            <Link to={"/create-trip"} className="w-full sm:w-auto">
+    <section className="relative overflow-hidden pt-10 md:pt-16">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="text-xs tracking-[0.18em] uppercase text-wa-accent font-bold mb-6">
+            AI Travel Planner
+          </div>
+          <h1 className="font-serif text-5xl md:text-6xl lg:text-[76px] leading-[1.02] font-semibold tracking-tight mb-7">
+            Travel,
+            <br />
+            thoughtfully
+            <br />
+            <span className="italic text-wa-accent">considered.</span>
+          </h1>
+          <p className="text-lg leading-relaxed text-wa-muted max-w-[460px] mb-10">
+            WanderAI drafts complete, personal itineraries in seconds - the
+            right pace, the right budget, the right company. You refine; the
+            planning is already done.
+          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+            <Link to={"/create-trip"}>
               <Button
                 size="lg"
-                className="w-full sm:w-auto text-lg px-8 h-12 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold shadow-lg shadow-purple-500/25 transition-all hover:scale-105 active:scale-95"
+                className="rounded-full bg-wa-accent hover:bg-wa-accent-hover text-wa-bg font-bold px-8 h-14 text-base transition-colors duration-200"
               >
-                Start Generating Trip
+                Start planning a trip &rarr;
               </Button>
             </Link>
-          </motion.div>
-        </div>
+            <span className="text-sm text-wa-muted-2">
+              Ready in 30 seconds.
+            </span>
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="relative h-[420px] md:h-[560px]"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="absolute top-0 right-0 w-[78%] h-[82%] rounded overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+              alt="Golden-hour mountain skyline"
+              className="w-full h-full object-cover block"
+            />
+          </div>
+          <div className="absolute bottom-0 left-0 w-[52%] h-[46%] rounded overflow-hidden border-[6px] border-wa-bg">
+            <img
+              src="https://images.unsplash.com/photo-1502786129293-79981df4e689?auto=format&fit=crop&w=800&q=80"
+              alt="Coastal village from above"
+              className="w-full h-full object-cover block"
+            />
+          </div>
+        </motion.div>
       </div>
     </section>
   );
