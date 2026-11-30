@@ -84,7 +84,8 @@ export default function CreateTrip() {
     try {
       const result = await chatSession.sendMessage(FINAL_PROMPT);
       await SaveAiTrip(result?.response?.text());
-    } catch (e) {
+    } catch (error) {
+      console.error("Error generating trip:", error);
       setLoading(false);
       toast.error("Failed to generate plan. Please try again.");
     }
@@ -114,49 +115,49 @@ export default function CreateTrip() {
       ...provided,
       backgroundColor: "transparent",
       border: "none",
-      borderBottom: "1px solid #ddd0bc",
+      borderBottom: "1px solid #cfe1e4",
       borderRadius: 0,
       padding: "0.5rem 0",
-      color: "#312720",
+      color: "#0f2f3a",
       boxShadow: "none",
       cursor: "text",
       transition: "border-color 0.3s ease",
       "&:hover": {
-        borderBottom: "1px solid #c15a2e",
+        borderBottom: "1px solid #08707a",
       },
     }),
     input: (provided) => ({
       ...provided,
-      color: "#312720",
+      color: "#0f2f3a",
       fontFamily: "'Playfair Display', serif",
       fontSize: "1.5rem",
     }),
     placeholder: (provided) => ({
       ...provided,
-      color: "#96876f",
+      color: "#5f7c86",
       fontFamily: "'Playfair Display', serif",
       fontWeight: "400",
     }),
     singleValue: (provided) => ({
       ...provided,
-      color: "#312720",
+      color: "#0f2f3a",
       fontFamily: "'Playfair Display', serif",
       fontSize: "1.5rem",
     }),
     menu: (provided) => ({
       ...provided,
-      backgroundColor: "#ece2d2",
-      border: "1px solid #ddd0bc",
+      backgroundColor: "#e3eff1",
+      border: "1px solid #cfe1e4",
       borderRadius: "4px",
       marginTop: "0.8rem",
       padding: "0.5rem",
-      boxShadow: "0 20px 40px rgba(49,39,32,0.15)",
+      boxShadow: "0 20px 40px rgba(15,47,58,0.15)",
       zIndex: 9999,
     }),
     option: (provided, state) => ({
       ...provided,
-      backgroundColor: state.isFocused ? "rgba(193, 90, 46, 0.12)" : "transparent",
-      color: state.isFocused ? "#c15a2e" : "#7c6a58",
+      backgroundColor: state.isFocused ? "rgba(8, 112, 122, 0.12)" : "transparent",
+      color: state.isFocused ? "#08707a" : "#4a6770",
       padding: "10px 15px",
       borderRadius: "3px",
       cursor: "pointer",
@@ -333,7 +334,7 @@ export default function CreateTrip() {
           disabled={loading || authLoading}
           onClick={onGenerateTrip}
           asChild={false}
-          className="bg-wa-accent hover:bg-wa-accent-hover text-wa-bg px-8 py-6 rounded-full text-base font-bold shadow-[0_12px_32px_-8px_rgba(217,154,78,0.55)] transition-colors duration-200"
+          className="bg-wa-accent hover:bg-wa-accent-hover text-wa-bg px-8 py-6 rounded-full text-base font-bold shadow-[0_12px_32px_-8px_rgba(8,112,122,0.45)] transition-colors duration-200"
         >
           <motion.span
             className="flex items-center gap-2.5"

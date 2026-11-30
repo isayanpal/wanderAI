@@ -78,8 +78,8 @@ export default function ViewTrip() {
         variants={fadeInUp}
       >
         <InfoSection trip={trip} />
-        <Hotels trip={trip} />
         <PlacesToVisit trip={trip} />
+        <Hotels trip={trip} />
       </motion.div>
     </div>
   );

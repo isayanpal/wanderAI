@@ -14,13 +14,16 @@ const config = {
   },
 };
 
+// Caches the request itself (not just the response), so concurrent callers share one call.
 const photoCache = new Map();
 
 export const GetPlaceDetails = (data) => {
   const key = data.textQuery;
-  if (photoCache.has(key)) return Promise.resolve(photoCache.get(key));
-  return axios.post(BASE_URL, data, config).then((res) => {
-    photoCache.set(key, res);
-    return res;
+  if (photoCache.has(key)) return photoCache.get(key);
+  const request = axios.post(BASE_URL, data, config).catch((error) => {
+    photoCache.delete(key);
+    throw error;
   });
+  photoCache.set(key, request);
+  return request;
 };

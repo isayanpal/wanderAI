@@ -1,8 +1,8 @@
 import { googleLogout } from "@react-oauth/google";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu } from "lucide-react";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Compass, LogOut, Map, Menu, PlusCircle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -28,6 +28,71 @@ const fadeInUp = {
   transition: { duration: 0.3 },
 };
 
+const NAV_LINKS = [
+  { to: "/create-trip", label: "Create Trip", icon: PlusCircle },
+  { to: "/my-trips", label: "My Trips", icon: Map },
+];
+
+function DesktopNav() {
+  return (
+    <nav
+      aria-label="Main"
+      className="hidden md:flex items-center gap-1 rounded-full border border-wa-hairline bg-wa-surface/60 p-1"
+    >
+      {NAV_LINKS.map(({ to, label }) => (
+        <NavLink
+          key={to}
+          to={to}
+          className={({ isActive }) =>
+            `rounded-full px-5 py-1.5 text-sm font-semibold transition-all duration-200 ${
+              isActive
+                ? "bg-wa-bg text-wa-ink shadow-[0_1px_3px_rgba(15,47,58,0.12)]"
+                : "text-wa-muted hover:text-wa-ink"
+            }`
+          }
+        >
+          {label}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
+
+function MobileNav({ onNavigate }) {
+  return (
+    <nav aria-label="Main" className="flex flex-col gap-1.5">
+      {NAV_LINKS.map(({ to, label, icon: Icon }) => (
+        <NavLink
+          key={to}
+          to={to}
+          onClick={onNavigate}
+          className={({ isActive }) =>
+            `flex items-center gap-3 rounded-xl px-4 py-3 text-[15px] font-semibold transition-colors duration-200 ${
+              isActive
+                ? "bg-wa-surface text-wa-ink"
+                : "text-wa-muted hover:bg-wa-surface/60 hover:text-wa-ink"
+            }`
+          }
+        >
+          <Icon className="size-5 text-wa-accent" aria-hidden="true" />
+          {label}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
+
+function Avatar({ user, className }) {
+  return (
+    <img
+      src={user.picture}
+      alt={user.name ? `${user.name}'s profile` : "User"}
+      referrerPolicy="no-referrer"
+      className={className}
+    />
+  );
+}
+
 export default function Header() {
   const [user, setUser] = useState(() => {
     try {
@@ -39,6 +104,14 @@ export default function Header() {
   });
   const [openDialog, setOpenDialog] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const { loading, login } = useGoogleAuth({
     onSuccess: (userData) => {
@@ -57,76 +130,82 @@ export default function Header() {
     window.location.reload();
   };
 
-  const NavItems = () => (
-    <>
-      <Link
-        to="/create-trip"
-        className="text-sm text-wa-muted hover:text-wa-ink transition-colors duration-200"
-      >
-        Create Trip
-      </Link>
-      <Link
-        to="/my-trips"
-        className="text-sm text-wa-muted hover:text-wa-ink transition-colors duration-200"
-      >
-        My Trips
-      </Link>
-    </>
-  );
-
   return (
     <motion.header
-      className="font-sans text-wa-ink p-4 md:px-14 md:py-5 bg-wa-bg sticky top-0 z-50 border-b border-wa-hairline"
+      className={`font-sans text-wa-ink px-4 py-3 md:px-14 md:py-3.5 sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-300 ${
+        scrolled
+          ? "bg-wa-bg/85 border-wa-hairline"
+          : "bg-wa-bg/60 border-transparent"
+      }`}
       initial="initial"
       animate="animate"
       variants={fadeInUp}
     >
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <Link to="/" className="flex items-center space-x-2">
-          <motion.div
+      <div className="max-w-7xl mx-auto flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
+        <Link to="/" className="flex items-center gap-2.5 md:col-start-1 justify-self-start">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-wa-accent text-wa-bg">
+            <Compass className="size-[18px]" aria-hidden="true" />
+          </span>
+          <motion.span
             className="font-serif text-xl md:text-2xl font-semibold tracking-tight"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
           >
             Wander
             <span className="italic text-wa-accent">AI</span>
-          </motion.div>
+          </motion.span>
         </Link>
+
+        {user && (
+          <div className="md:col-start-2">
+            <DesktopNav />
+          </div>
+        )}
 
         <AnimatePresence mode="wait">
           {user ? (
             <motion.div
               key="user-menu"
-              className="hidden md:flex items-center space-x-7"
+              className="hidden md:flex md:col-start-3 justify-self-end items-center"
               variants={fadeInUp}
             >
-              <NavItems />
               <Popover>
-                <PopoverTrigger>
-                  <motion.img
-                    src={user.picture}
-                    alt="User"
-                    className="h-9 w-9 rounded-full border border-wa-hairline cursor-pointer"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                  />
-                </PopoverTrigger>
-                <PopoverContent className="bg-wa-surface border-wa-hairline">
-                  <div className="flex flex-col items-center gap-4 p-4">
-                    <img
-                      src={user.picture}
-                      alt="User"
-                      className="h-16 w-16 rounded-full"
+                <PopoverTrigger
+                  aria-label="Account menu"
+                  className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wa-accent focus-visible:ring-offset-2 focus-visible:ring-offset-wa-bg"
+                >
+                  <motion.span
+                    className="block"
+                    whileHover={{ scale: 1.06 }}
+                    whileTap={{ scale: 0.94 }}
+                  >
+                    <Avatar
+                      user={user}
+                      className="h-10 w-10 rounded-full border-2 border-wa-bg object-cover ring-1 ring-wa-hairline cursor-pointer"
                     />
-                    <p className="text-wa-ink font-semibold">{user.name}</p>
-                    <Button
-                      variant="destructive"
-                      onClick={handleLogout}
-                      className="w-full rounded-full"
-                    >
-                      Logout
-                    </Button>
+                  </motion.span>
+                </PopoverTrigger>
+                <PopoverContent
+                  align="end"
+                  sideOffset={10}
+                  className="w-72 rounded-2xl border-wa-hairline bg-wa-bg p-2 shadow-[0_24px_48px_-24px_rgba(15,47,58,0.4)]"
+                >
+                  <div className="flex items-center gap-3 rounded-xl bg-wa-surface/60 p-3">
+                    <Avatar user={user} className="h-12 w-12 rounded-full object-cover" />
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold text-wa-ink">{user.name}</p>
+                      {user.email && (
+                        <p className="truncate text-xs text-wa-muted">{user.email}</p>
+                      )}
+                    </div>
                   </div>
+                  <button
+                    onClick={handleLogout}
+                    className="mt-2 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-wa-muted transition-colors duration-200 hover:bg-wa-surface hover:text-wa-ink"
+                  >
+                    <LogOut className="size-4" aria-hidden="true" />
+                    Logout
+                  </button>
                 </PopoverContent>
               </Popover>
             </motion.div>
@@ -134,11 +213,11 @@ export default function Header() {
             <motion.div
               key="sign-in"
               variants={fadeInUp}
-              className="hidden md:block"
+              className="hidden md:block md:col-start-3 justify-self-end"
             >
               <button
                 onClick={() => setOpenDialog(true)}
-                className="px-6 py-2.5 rounded-full border border-wa-hairline text-sm font-semibold text-wa-ink hover:border-wa-accent hover:text-wa-accent-hover transition-colors duration-200"
+                className="rounded-full bg-wa-ink px-6 py-2.5 text-sm font-semibold text-wa-bg transition-colors duration-200 hover:bg-wa-accent"
               >
                 Sign in
               </button>
@@ -153,36 +232,36 @@ export default function Header() {
               <Button
                 variant="outline"
                 size="icon"
-                className="bg-transparent border-wa-hairline text-wa-ink"
+                aria-label="Open menu"
+                className="rounded-full bg-transparent border-wa-hairline text-wa-ink"
               >
-                <Menu className="h-6 w-6" />
+                <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
             <SheetContent className="bg-wa-bg text-wa-ink border-wa-hairline">
               <SheetHeader>
-                <SheetTitle className="text-wa-ink font-serif">
-                  Menu
-                </SheetTitle>
+                <SheetTitle className="text-wa-ink font-serif">Menu</SheetTitle>
               </SheetHeader>
-              <div className="mt-6 flex flex-col space-y-5">
+              <div className="mt-6 flex flex-col gap-5">
                 {user ? (
                   <>
-                    <div className="flex items-center space-x-4 mb-2">
-                      <img
-                        src={user.picture}
-                        alt="User"
-                        className="h-10 w-10 rounded-full"
-                      />
-                      <p className="font-semibold">{user.name}</p>
+                    <div className="flex items-center gap-3 rounded-xl bg-wa-surface/60 p-3">
+                      <Avatar user={user} className="h-11 w-11 rounded-full object-cover" />
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold">{user.name}</p>
+                        {user.email && (
+                          <p className="truncate text-xs text-wa-muted">{user.email}</p>
+                        )}
+                      </div>
                     </div>
-                    <NavItems />
-                    <Button
-                      variant="destructive"
+                    <MobileNav onNavigate={() => setIsMenuOpen(false)} />
+                    <button
                       onClick={handleLogout}
-                      className="w-full rounded-full"
+                      className="flex w-full items-center justify-center gap-2 rounded-full border border-wa-hairline px-6 py-2.5 text-sm font-semibold text-wa-ink transition-colors duration-200 hover:border-wa-accent hover:text-wa-accent"
                     >
+                      <LogOut className="size-4" aria-hidden="true" />
                       Logout
-                    </Button>
+                    </button>
                   </>
                 ) : (
                   <button
@@ -190,7 +269,7 @@ export default function Header() {
                       setIsMenuOpen(false);
                       setOpenDialog(true);
                     }}
-                    className="w-full px-6 py-2.5 rounded-full border border-wa-hairline text-sm font-semibold text-wa-ink hover:border-wa-accent hover:text-wa-accent-hover transition-colors duration-200"
+                    className="w-full rounded-full bg-wa-ink px-6 py-3 text-sm font-semibold text-wa-bg transition-colors duration-200 hover:bg-wa-accent"
                   >
                     Sign in
                   </button>
