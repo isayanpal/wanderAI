@@ -1,5 +1,5 @@
-import "./App.css";
 import CallToAction from "./components/custom/CallToAction";
+import Footer from "./components/custom/Footer";
 import FeaturesSection from "./components/custom/FeaturesSection";
 import Hero from "./components/custom/Hero";
 import HowItWorks from "./components/custom/HowItWorks";
@@ -14,6 +14,7 @@ function App() {
         <FeaturesSection />
         <HowItWorks />
         <CallToAction />
+        <Footer />
       </div>
     </div>
   );
