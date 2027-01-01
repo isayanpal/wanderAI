@@ -1,40 +1,13 @@
-import { GetPlaceDetails, PHOTO_REF_URL } from "@/service/GlobalApi";
+import { usePlacePhoto } from "@/hooks/usePlacePhoto";
 import { formatTravelers } from "@/lib/trip";
 import { ArrowUpRight, Users, Wallet } from "lucide-react";
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 export default function UserTripCard({ trip }) {
-  const [photoUrl, setPhotoUrl] = useState();
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    if (trip) {
-      GetPlacePhoto();
-    }
-  }, [trip]);
-
-  const GetPlacePhoto = async () => {
-    setIsLoading(true);
-    const data = {
-      textQuery: trip?.userSelection?.location?.label,
-    };
-    try {
-      const res = await GetPlaceDetails(data);
-      const photoName = res.data.places?.[0]?.photos?.[0]?.name;
-      if (photoName) {
-        setPhotoUrl(PHOTO_REF_URL.replace("{NAME}", photoName));
-      }
-    } catch (error) {
-      console.error("Error fetching place photo:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   const selection = trip?.userSelection;
   const label = selection?.location?.label;
   const days = selection?.noOfDays;
+  const { photoUrl, isLoading } = usePlacePhoto(label);
 
   return (
     <Link

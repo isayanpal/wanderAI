@@ -1,32 +1,9 @@
-import { GetPlaceDetails, PHOTO_REF_URL } from "@/service/GlobalApi";
+import { usePlacePhoto } from "@/hooks/usePlacePhoto";
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 export default function HotelCardItem({ hotel }) {
-  const [photoUrl, setPhotoUrl] = useState();
-
-  useEffect(() => {
-    if (hotel) {
-      GetPlacePhoto();
-    }
-  }, [hotel]);
-
-  const GetPlacePhoto = async () => {
-    const data = {
-      textQuery: hotel?.hotelName,
-    };
-    try {
-      const res = await GetPlaceDetails(data);
-      const PhotoUrl = PHOTO_REF_URL.replace(
-        "{NAME}",
-        res.data.places[0]?.photos?.[0]?.name
-      );
-      setPhotoUrl(PhotoUrl);
-    } catch (error) {
-      console.error("Error fetching hotel photo:", error);
-    }
-  };
+  const { photoUrl } = usePlacePhoto(hotel?.hotelName);
 
   return (
     <Link

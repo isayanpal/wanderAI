@@ -1,3 +1,5 @@
+import { apiFetch } from "@/lib/api";
+import { saveUser } from "@/lib/session";
 import { useGoogleLogin } from "@react-oauth/google";
 import axios from "axios";
 import { useState } from "react";
@@ -18,13 +20,18 @@ export function useGoogleAuth({ onSuccess } = {}) {
           },
         }
       )
-      .then((res) => {
-        localStorage.setItem("user", JSON.stringify(res.data));
+      .then(async (res) => {
+        const { expiresAt } = await apiFetch("/api/session", {
+          method: "POST",
+          body: { accessToken: tokenInfo.access_token },
+        });
+        const user = { ...res.data, sessionExpiresAt: expiresAt };
+        saveUser(user);
         setLoading(false);
-        onSuccess?.(res.data);
+        onSuccess?.(user);
       })
       .catch((error) => {
-        console.error("Error fetching user profile:", error);
+        console.error("Error signing in:", error);
         setLoading(false);
         toast.error("Failed to sign in. Please try again.");
       });

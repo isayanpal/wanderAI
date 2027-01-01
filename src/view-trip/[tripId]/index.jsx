@@ -20,28 +20,28 @@ export default function ViewTrip() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const GetTripData = async () => {
+      setLoading(true);
+      try {
+        const docRef = doc(db, "AITrips", tripId);
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+          setTrip(docSnap.data());
+        } else {
+          toast("No trip found");
+        }
+      } catch (e) {
+        console.error("Error fetching trip", e);
+        toast.error("Failed to load trip. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
     if (tripId) {
       GetTripData();
     }
   }, [tripId]);
-
-  const GetTripData = async () => {
-    setLoading(true);
-    try {
-      const docRef = doc(db, "AITrips", tripId);
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        setTrip(docSnap.data());
-      } else {
-        toast("No trip found");
-      }
-    } catch (e) {
-      console.error("Error fetching trip", e);
-      toast.error("Failed to load trip. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   if (loading) {
     return (
