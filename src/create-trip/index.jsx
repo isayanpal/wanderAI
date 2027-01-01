@@ -1,17 +1,16 @@
 import { Button } from "@/components/ui/button";
 import LoginDialog from "@/components/custom/LoginDialog";
 import {
-  AI_Prompt,
   SelectBudgetOptions,
   SelectTravelsList,
 } from "@/constants/options";
 import { useGoogleAuth } from "@/hooks/useGoogleAuth";
-import { chatSession } from "@/service/AIModal";
+import { apiFetch } from "@/lib/api";
+import { getUser } from "@/lib/session";
 import { db } from "@/service/firebaseConfig";
 import { doc, setDoc } from "firebase/firestore";
 import { motion } from "motion/react";
 import { useState } from "react";
-import GooglePlacesAutocomplete from "react-google-places-autocomplete";
 import {
   AiOutlineLoading3Quarters,
   AiOutlineMinus,
@@ -19,6 +18,7 @@ import {
 } from "react-icons/ai";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import DestinationSelect from "./components/DestinationSelect";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 18 },
@@ -36,7 +36,6 @@ const containerVariants = {
 };
 
 export default function CreateTrip() {
-  const [place, setPlace] = useState();
   const [formData, setFormData] = useState({ noOfDays: 3 });
   const [openDialog, setOpenDialog] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -62,9 +61,7 @@ export default function CreateTrip() {
   };
 
   const onGenerateTrip = async () => {
-    const user = localStorage.getItem("user");
-
-    if (!user) {
+    if (!getUser()) {
       setOpenDialog(true);
       return;
     }
@@ -75,29 +72,35 @@ export default function CreateTrip() {
     }
 
     setLoading(true);
-    const FINAL_PROMPT = AI_Prompt
-      .replace("{location}", formData?.location.label)
-      .replace("{totalDays}", formData?.noOfDays)
-      .replace("{traveler}", formData?.traveler)
-      .replace("{budget}", formData?.budget);
-
     try {
-      const result = await chatSession.sendMessage(FINAL_PROMPT);
-      await SaveAiTrip(result?.response?.text());
+      const { trip } = await apiFetch("/api/generate-trip", {
+        method: "POST",
+        body: {
+          location: formData.location.label,
+          noOfDays: formData.noOfDays,
+          traveler: formData.traveler,
+          budget: formData.budget,
+        },
+      });
+      await SaveAiTrip(trip);
     } catch (error) {
       console.error("Error generating trip:", error);
       setLoading(false);
+      if (error.status === 401) {
+        setOpenDialog(true);
+        return;
+      }
       toast.error("Failed to generate plan. Please try again.");
     }
   };
 
   const SaveAiTrip = async (TripData) => {
     try {
-      const user = JSON.parse(localStorage.getItem("user"));
+      const user = getUser();
       const docId = Date.now().toString();
       await setDoc(doc(db, "AITrips", docId), {
         userSelection: formData,
-        tripData: JSON.parse(TripData),
+        tripData: TripData,
         userEmail: user?.email,
         id: docId,
       });
@@ -108,61 +111,6 @@ export default function CreateTrip() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const customStyles = {
-    control: (provided) => ({
-      ...provided,
-      backgroundColor: "transparent",
-      border: "none",
-      borderBottom: "1px solid #cfe1e4",
-      borderRadius: 0,
-      padding: "0.5rem 0",
-      color: "#0f2f3a",
-      boxShadow: "none",
-      cursor: "text",
-      transition: "border-color 0.3s ease",
-      "&:hover": {
-        borderBottom: "1px solid #08707a",
-      },
-    }),
-    input: (provided) => ({
-      ...provided,
-      color: "#0f2f3a",
-      fontFamily: "'Playfair Display', serif",
-      fontSize: "1.5rem",
-    }),
-    placeholder: (provided) => ({
-      ...provided,
-      color: "#5f7c86",
-      fontFamily: "'Playfair Display', serif",
-      fontWeight: "400",
-    }),
-    singleValue: (provided) => ({
-      ...provided,
-      color: "#0f2f3a",
-      fontFamily: "'Playfair Display', serif",
-      fontSize: "1.5rem",
-    }),
-    menu: (provided) => ({
-      ...provided,
-      backgroundColor: "#e3eff1",
-      border: "1px solid #cfe1e4",
-      borderRadius: "4px",
-      marginTop: "0.8rem",
-      padding: "0.5rem",
-      boxShadow: "0 20px 40px rgba(15,47,58,0.15)",
-      zIndex: 9999,
-    }),
-    option: (provided, state) => ({
-      ...provided,
-      backgroundColor: state.isFocused ? "rgba(8, 112, 122, 0.12)" : "transparent",
-      color: state.isFocused ? "#08707a" : "#4a6770",
-      padding: "10px 15px",
-      borderRadius: "3px",
-      cursor: "pointer",
-      transition: "all 0.2s ease",
-    }),
   };
 
   return (
@@ -194,17 +142,8 @@ export default function CreateTrip() {
             <div className="text-xs tracking-[0.1em] uppercase text-wa-muted font-bold mb-2.5">
               Destination
             </div>
-            <GooglePlacesAutocomplete
-              apiKey={import.meta.env.VITE_GOOGLE_MAP_API_KEY}
-              selectProps={{
-                place,
-                onChange: (value) => {
-                  setPlace(value);
-                  handleInputChange("location", value);
-                },
-                styles: customStyles,
-                placeholder: "Where to?",
-              }}
+            <DestinationSelect
+              onChange={(value) => handleInputChange("location", value)}
             />
           </motion.div>
 

@@ -18,9 +18,25 @@ WanderAI is a smart travel planning application that leverages AI to help users 
 - **UI Library**: Tailwind CSS, ShadCN
 - **Animation**: Framer Motion
 - **Authentication**: Google OAuth
-- **APIs**: Gemini AI, Google Maps API
+- **APIs**: Gemini AI, Google Places API (place photos), Photon (destination search, OpenStreetMap data, no API key)
+- **Server**: Vercel Functions in `api/`, which hold the Google Maps and Gemini keys
 - **Utilities**: Firebase for backend services
 - **Deployment**: Vercel
+
+## Running locally
+
+1. Copy `.env.example` to `.env.local` and fill in the values.
+2. Run `npm install`, then `npm run dev`.
+
+The dev server also serves the functions in `api/`.
+
+## API keys
+
+Variables prefixed `VITE_` are built into the website and readable by anyone.
+Keep the Google Maps key, the Gemini key and the session secret without that prefix, and add them to the Vercel project settings.
+
+Restrict the Maps key to the Places API (New) and set a daily quota cap in Google Cloud.
+Do not add a website restriction to it, because the server sends no referrer.
 
 ## Screenshots
 

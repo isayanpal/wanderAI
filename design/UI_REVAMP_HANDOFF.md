@@ -110,7 +110,7 @@ No new state shapes required. Existing state to preserve as-is:
 - Trip Details: existing itinerary/day/place/hotel data — only markup/styling changes.
 
 ## Assets
-All imagery in the prototype is a striped placeholder with a monospace caption (e.g. "golden-hour skyline photo") marking where a real photo goes — swap for actual destination/hotel/place photography already used in the app (Google Maps/Places imagery, user-uploaded, or stock) at the same aspect ratios called out per section.
+All imagery in the prototype is a striped placeholder with a monospace caption (e.g. "golden-hour skyline photo") marking where a real photo goes — swap for actual destination/hotel/place photography already used in the app (Google Maps/Places imagery, user-uploaded, or stock) at the same aspect ratios called out per section. (Photos come from Google Places through `api/photo.js`, used by `src/hooks/usePlacePhoto.js`. Destination search moved from Google to Photon, in `src/service/placeSearch.js`.)
 
 ## Files
 - `WanderAI Revamp.dc.html` — the four-screen clickable prototype (use the top "Preview" bar to switch between Landing / Create Trip / My Adventures / Trip Details).

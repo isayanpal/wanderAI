@@ -1,29 +1,7 @@
-import { GetPlaceDetails, PHOTO_REF_URL } from "@/service/GlobalApi";
-import { useEffect, useState } from "react";
+import { usePlacePhoto } from "@/hooks/usePlacePhoto";
 
 export default function PlaceCardItem({ place, index, active, onHover }) {
-  const [photoUrl, setPhotoUrl] = useState();
-
-  useEffect(() => {
-    if (place) {
-      GetPlacePhoto();
-    }
-  }, [place]);
-
-  const GetPlacePhoto = async () => {
-    const data = {
-      textQuery: place?.placeName,
-    };
-    try {
-      const res = await GetPlaceDetails(data);
-      const photoName = res.data.places?.[0]?.photos?.[0]?.name;
-      if (photoName) {
-        setPhotoUrl(PHOTO_REF_URL.replace("{NAME}", photoName));
-      }
-    } catch (error) {
-      console.error("Error fetching place photo:", error);
-    }
-  };
+  const { photoUrl } = usePlacePhoto(place?.placeName);
 
   return (
     <div

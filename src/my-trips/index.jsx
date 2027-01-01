@@ -1,3 +1,4 @@
+import { getUser } from "@/lib/session";
 import { db } from "@/service/firebaseConfig";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import ContourBackdrop from "@/components/custom/ContourBackdrop";
@@ -35,35 +36,35 @@ export default function MyTrips() {
   const itemsPerPage = 6; // Show 6 trips per page for a nice grid
 
   useEffect(() => {
+    const GetUserTrips = async () => {
+      const user = getUser();
+      if (!user) {
+        navigate("/");
+        return;
+      }
+      const q = query(
+        collection(db, "AITrips"),
+        where("userEmail", "==", user?.email)
+      );
+
+      try {
+        const querySnapshot = await getDocs(q);
+        const trips = [];
+        querySnapshot.forEach((doc) => {
+          trips.push({ id: doc.id, ...doc.data() });
+        });
+        // Sort trips by newest first if possible, or just reverse to show latest added
+        // Assuming no timestamp, just reversing order of addition usually flows better, or use sorting if field exists
+        setUserTrips([...trips].reverse());
+      } catch (error) {
+        console.error("Error fetching trips:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
     GetUserTrips();
-  }, []);
-
-  const GetUserTrips = async () => {
-    const user = JSON.parse(localStorage.getItem("user"));
-    if (!user) {
-      navigate("/");
-      return;
-    }
-    const q = query(
-      collection(db, "AITrips"),
-      where("userEmail", "==", user?.email)
-    );
-
-    try {
-      const querySnapshot = await getDocs(q);
-      const trips = [];
-      querySnapshot.forEach((doc) => {
-        trips.push({ id: doc.id, ...doc.data() });
-      });
-      // Sort trips by newest first if possible, or just reverse to show latest added
-      // Assuming no timestamp, just reversing order of addition usually flows better, or use sorting if field exists
-      setUserTrips([...trips].reverse());
-    } catch (error) {
-      console.error("Error fetching trips:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  }, [navigate]);
 
   // Pagination Logic
   const indexOfLastItem = currentPage * itemsPerPage;

@@ -2,22 +2,13 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.jsx";
-import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import CreateTrip from "./create-trip";
-import Header from "./components/custom/Header";
-import { Toaster } from "./components/ui/sonner";
+import Layout from "./components/custom/Layout";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import ViewTrip from "./view-trip/[tripId]";
 import MyTrips from "./my-trips";
 import ProtectedRoute from "./components/custom/ProtectedRoute";
-
-const Layout = () => (
-  <>
-    <Header />
-    <Toaster />
-    <Outlet />
-  </>
-);
 
 const router = createBrowserRouter([
   {

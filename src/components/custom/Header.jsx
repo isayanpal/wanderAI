@@ -20,6 +20,8 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useGoogleAuth } from "@/hooks/useGoogleAuth";
+import { apiFetch } from "@/lib/api";
+import { clearUser, getUser } from "@/lib/session";
 
 const fadeInUp = {
   initial: { opacity: 0, y: -20 },
@@ -94,14 +96,7 @@ function Avatar({ user, className }) {
 }
 
 export default function Header() {
-  const [user, setUser] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("user")) || null;
-    } catch (error) {
-      console.error("Error parsing user data from localStorage:", error);
-      return null;
-    }
-  });
+  const [user, setUser] = useState(getUser);
   const [openDialog, setOpenDialog] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -121,9 +116,14 @@ export default function Header() {
     },
   });
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     googleLogout();
-    localStorage.removeItem("user");
+    try {
+      await apiFetch("/api/session", { method: "DELETE" });
+    } catch (error) {
+      console.error("Error ending session:", error);
+    }
+    clearUser();
     setUser(null);
     setIsMenuOpen(false);
     toast.success("You have been logged out");
